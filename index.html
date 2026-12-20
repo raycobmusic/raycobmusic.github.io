@@ -5,6 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="description" content="RAYCO B — Rap oscuro desde Fuerteventura. Videoclips, historias de terror anime, vídeos por encargo y contacto directo." />
+    <meta name="theme-color" content="#07070b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RAYCO B — Página oficial" />
+    <meta property="og:title" content="RAYCO B — Rap oscuro desde Fuerteventura" />
+    <meta property="og:description" content="Videoclips, historias de terror anime y vídeos por encargo. DIABLO BLANCO se estrena el 16 de enero de 2027." />
+    <meta property="og:url" content="https://raycobmusic.github.io/" />
+    <meta property="og:image" content="https://raycobmusic.github.io/og-raycob.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RAYCO B — Rap oscuro desde Fuerteventura" />
+    <meta name="twitter:description" content="Videoclips, historias de terror anime y vídeos por encargo. DIABLO BLANCO se estrena el 16 de enero de 2027." />
+    <meta name="twitter:image" content="https://raycobmusic.github.io/og-raycob.jpg" />
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"MusicGroup","name":"RAYCO B","url":"https://raycobmusic.github.io/","image":"https://raycobmusic.github.io/og-raycob.jpg","genre":["Rap","Hip hop"],"foundingLocation":"Fuerteventura, Islas Canarias, España","sameAs":["https://www.youtube.com/@raycob5325","https://www.instagram.com/rayco_brapfuerteventura","https://www.tiktok.com/@raycoboficial","https://www.facebook.com/profile.php?id=61597764535143"]}
+    </script>
     <link rel="icon" href="data:," />
     <title>RAYCO B — Página oficial</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -299,6 +315,27 @@
         <div class="logo-rule" aria-hidden="true"></div>
         <p class="tagline">Rap oscuro e historias de terror con sello propio.</p>
         <p class="sub">Videoclips, historias animadas de terror anime y vídeos profesionales por encargo. Todo mi trabajo, en un solo sitio.</p>
+        <p id="cuenta-atras" style="display:inline-block;margin:0 auto 1.6rem;padding:.6rem 1.1rem;border:1px solid rgba(139,92,246,.55);border-radius:999px;background:rgba(139,92,246,.12);font-weight:700;letter-spacing:.02em">😈 DIABLO BLANCO se estrena el 16 de enero de 2027</p>
+        <script>
+          (function () {
+            var el = document.getElementById('cuenta-atras');
+            var destino = new Date('2027-01-16T20:00:00+00:00').getTime();
+            function pinta() {
+              var diff = destino - Date.now();
+              if (diff <= 0) {
+                el.innerHTML = '😈 DIABLO BLANCO ya está aquí: <a href="https://youtu.be/4EezuxNiB88" style="color:#a78bfa;text-decoration:underline">ver el videoclip</a>';
+                return;
+              }
+              var d = Math.floor(diff / 86400000);
+              var h = Math.floor(diff % 86400000 / 3600000);
+              var m = Math.floor(diff % 3600000 / 60000);
+              var s = Math.floor(diff % 60000 / 1000);
+              el.textContent = '😈 DIABLO BLANCO se estrena en ' + d + ' días, ' + h + ' h, ' + m + ' min y ' + s + ' s';
+              setTimeout(pinta, 1000);
+            }
+            pinta();
+          })();
+        </script>
         <div class="cta-row">
           <a class="btn btn-wa" href="https://wa.me/34643957443?text=Hola%20RAYCO%20B%2C%20quiero%20pedir%20un%20v%C3%ADdeo" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
@@ -573,6 +610,18 @@
               Escríbeme por WhatsApp
             </a>
           </div>
+        </div>
+      </section>
+
+      <section id="compartir" aria-labelledby="h-compartir">
+        <div class="sec-head">
+          <h2 id="h-compartir">Comparte <span class="accent">mi página</span></h2>
+          <p>Si te gusta lo que hago, pásale mi página a alguien: cada visita nueva es un suscriptor más cerca de los 1.000.</p>
+          <p>
+            <a class="social" href="https://wa.me/?text=Escucha%20a%20RAYCO%20B%3A%20rap%20oscuro%20desde%20Fuerteventura%2C%20historias%20de%20terror%20y%20v%C3%ADdeos%20por%20encargo%20%F0%9F%98%88%20https%3A%2F%2Fraycobmusic.github.io%2F" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+            <a class="social" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fraycobmusic.github.io%2F" target="_blank" rel="noopener">Compartir en Facebook</a>
+            <a class="social" href="https://t.me/share/url?url=https%3A%2F%2Fraycobmusic.github.io%2F&text=Escucha%20a%20RAYCO%20B%3A%20rap%20oscuro%20desde%20Fuerteventura%20%F0%9F%98%88" target="_blank" rel="noopener">Compartir por Telegram</a>
+          </p>
         </div>
       </section>
 
