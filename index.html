@@ -291,6 +291,22 @@
         html { scroll-behavior: auto; }
         .btn, .card, .social { transition: none; }
       }
+      /* Decoración interactiva de la demonio blanca: lento y suave, sin destellos */
+      .hero { position: relative; overflow: hidden; }
+      .hero .wrap { position: relative; z-index: 1; }
+      .niebla { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+      .niebla i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; background: radial-gradient(closest-side, rgba(139,92,246,.10), rgba(139,92,246,0) 70%); animation: deriva 46s ease-in-out infinite alternate; }
+      .niebla i:nth-child(1) { left: -15%; top: -12%; }
+      .niebla i:nth-child(2) { left: 45%; top: 22%; animation-duration: 58s; background: radial-gradient(closest-side, rgba(210,210,225,.07), rgba(210,210,225,0) 70%); }
+      @keyframes deriva { from { transform: translateX(-4%) translateY(0); } to { transform: translateX(6%) translateY(3%); } }
+      .letra-viva { display: inline-block; transition: color 1.2s ease, text-shadow 1.2s ease, transform 1.2s ease; cursor: pointer; }
+      .letra-viva.encendida { color: #a78bfa; text-shadow: 0 0 18px rgba(139,92,246,.85), 0 0 42px rgba(139,92,246,.4); transform: translateY(-4px); }
+      .diabla-esquina { position: fixed; right: 14px; bottom: 14px; z-index: 30; display: flex; align-items: flex-end; gap: .5rem; }
+      .diabla-esquina button.rostro { width: 60px; height: 60px; border-radius: 50%; border: 2px solid rgba(167,139,250,.7); padding: 0; overflow: hidden; background: #0d0d15; box-shadow: 0 6px 24px rgba(0,0,0,.5); cursor: pointer; flex: none; }
+      .diabla-esquina button.rostro img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .diabla-bocadillo { max-width: 240px; background: rgba(13,13,21,.96); border: 1px solid rgba(167,139,250,.55); color: #f3f1ea; border-radius: 14px; padding: .65rem .8rem; font-size: .92rem; line-height: 1.4; opacity: 0; transform: translateY(6px); transition: opacity .8s ease, transform .8s ease; pointer-events: none; }
+      .diabla-bocadillo.visible { opacity: 1; transform: translateY(0); }
+      @media (prefers-reduced-motion: reduce) { .niebla i { animation: none; } .letra-viva, .diabla-bocadillo { transition: none; } }
     </style>
   </head>
   <body>
@@ -309,6 +325,7 @@
     </nav>
 
     <header class="hero" id="inicio">
+      <div class="niebla" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap">
         <p class="place">Fuerteventura · Islas Canarias</p>
         <h1 class="logo-type">RAYCO <span class="b">B</span></h1>
@@ -675,6 +692,59 @@
       <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
     </a>
 
+    <div class="diabla-esquina">
+      <div class="diabla-bocadillo" id="diabla-bocadillo" role="status"></div>
+      <button class="rostro" id="diabla-rostro" type="button" aria-label="La demonio blanca te habla">
+        <img src="og-raycob.jpg" alt="La demonio blanca" />
+      </button>
+    </div>
+    <script>
+      (function () {
+        var frases = [
+          'Has entrado en mi casa… suscríbete a su YouTube y no te pierdas nada.',
+          'DIABLO BLANCO se estrena el 16 de enero de 2027, a las ocho de la noche. Un trato es un trato…',
+          '¿Quieres tu propio videoclip o tu historia animada? Los botones de WhatsApp te llevan directo a él.',
+          'Empieza por MARA. Luego ven a por más…',
+          'Comparte esta página. Tráeme más visitas, y él te lo agradecerá.'
+        ];
+        var i = 0;
+        var boc = document.getElementById('diabla-bocadillo');
+        var btn = document.getElementById('diabla-rostro');
+        var temporizador = null;
+        btn.addEventListener('click', function () {
+          boc.textContent = frases[i % frases.length];
+          i++;
+          boc.classList.add('visible');
+          clearTimeout(temporizador);
+          temporizador = setTimeout(function () { boc.classList.remove('visible'); }, 6000);
+        });
+        var h1 = document.querySelector('.logo-type');
+        if (h1) {
+          var nodos = Array.prototype.slice.call(h1.childNodes);
+          h1.innerHTML = '';
+          nodos.forEach(function (n) {
+            var txt = n.textContent;
+            var extra = (n.nodeType === 1 && n.classList.contains('b')) ? ' b' : '';
+            txt.split('').forEach(function (ch) {
+              if (ch === ' ') { h1.appendChild(document.createTextNode(' ')); return; }
+              var s = document.createElement('span');
+              s.className = 'letra-viva' + extra;
+              s.textContent = ch;
+              h1.appendChild(s);
+            });
+          });
+          function enciende(e) {
+            var t = e.target;
+            if (t.classList && t.classList.contains('letra-viva')) {
+              t.classList.add('encendida');
+              setTimeout(function () { t.classList.remove('encendida'); }, 1600);
+            }
+          }
+          h1.addEventListener('pointerover', enciende);
+          h1.addEventListener('click', enciende);
+        }
+      })();
+    </script>
     <script data-goatcounter="https://raycob.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
